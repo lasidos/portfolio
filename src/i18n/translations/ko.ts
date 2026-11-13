@@ -62,7 +62,7 @@ export const ko: Translation = {
       '필요에 의해 시작했지만, 개발은 단순한 도구가 아닌 핵심 역량이 되었습니다. 서비스 기획부터 설계, 구현, 운영까지 전 과정을 수행하며 풀스택 개발자로 성장했습니다. 단순히 기능을 만드는 것이 아니라, 확장성과 유지보수를 고려한 구조를 설계하는 개발을 지향합니다.',
       '실무 기반의 경력 개발자로서 핵심 기능을 직접 구현하는 동시에, 프로젝트 상황에 따라 PL·PM 역할도 수행해왔습니다. 요구사항을 구체화하고 일정과 리소스를 조율하며 리스크를 사전에 관리하는 실행형 리딩을 경험했습니다.',
       '최근에는 Kafka 이벤트 스트리밍과 WebSocket·SSE 기반 실시간 처리 아키텍처를 설계·구축하고, Claude Code·Cursor 등 AI 도구를 단순 자동완성이 아닌 설계·검증 파트너로 오케스트레이션합니다. 문제를 AI가 이해할 단위로 분해해 지시하고 결과를 비판적으로 검증하되, 아키텍처와 품질의 최종 책임은 직접 집니다.',
-      '이 방식으로 부동산 정보 서비스 「단지노트」를 iOS·Android 양대 스토어에 직접 출시해 운영 중이며, 무인 관제 플랫폼(RoomDeck)·LLM 오케스트레이션 앱 등 다양한 개인 프로젝트를 기획부터 배포까지 완성했습니다.',
+      '이 방식으로 부동산 정보 서비스 「단지노트」를 iOS·Android·Web 앱으로 직접 개발·출시·운영하며, 무인 관제 플랫폼(RoomDeck)·LLM 오케스트레이션 앱 등 다양한 개인 프로젝트를 기획부터 배포까지 완성했습니다.',
     ],
     summary: '코드로 결과를 만들고, AI를 파트너 삼아 실제 동작하는 제품을 끝까지 완성하며, 필요하면 팀을 이끄는 실행형 기술 리더입니다.',
   },
@@ -136,11 +136,11 @@ export const ko: Translation = {
       {
         title: '단지노트 (Danjinote)',
         period: '개인 프로젝트',
-        type: 'iOS · Android 출시',
-        description: '부동산 정보 서비스 — App Store·Google Play 정식 출시 및 운영 중. 기획부터 배포까지 AI와 오케스트레이션해 단독 완성.',
+        type: 'iOS · Android · Web',
+        description: '부동산 정보 서비스 — iOS·Android·Web 앱 개발·출시·운영. 기획부터 배포까지 AI와 오케스트레이션해 단독 완성.',
         achievements: [
           '단지 정보 탐색·기록 서비스의 프론트·API·운영 모니터링 전 과정 단독 설계·구현',
-          'iOS·Android 양대 스토어 정식 출시 및 운영',
+          'iOS·Android·Web 앱 개발·출시·운영',
           '런타임 오류를 서버로 수집·점검하는 자동 에러 모니터링 파이프라인 구축',
         ],
         stack: 'TypeScript, Node.js, React, REST API',
@@ -324,7 +324,7 @@ export const ko: Translation = {
       achievementsTitle: '핵심 성과',
       achievements: [
         { title: '제조 빅데이터 실시간 아키텍처 구축', desc: 'TCC Steel BDP-SCM에서 Kafka 이벤트 처리와 WebSocket·SSE 기반 실시간 모니터링, 30여 개 도메인 백엔드를 설계·구축했습니다.' },
-        { title: 'iOS·Android 앱 직접 출시·운영', desc: "부동산 정보 서비스 '단지노트'를 양대 스토어에 정식 출시·운영. 기획부터 배포까지 AI와 오케스트레이션해 단독 완성했습니다." },
+        { title: 'iOS·Android·Web 앱 직접 개발·출시·운영', desc: "부동산 정보 서비스 '단지노트'를 iOS·Android·Web 앱으로 개발·출시·운영. 기획부터 배포까지 AI와 오케스트레이션해 단독 완성했습니다." },
         { title: '대규모 플랫폼 성능 안정화', desc: '잡코리아 등 대형 웹 서비스의 API 구조 정비와 쿼리 최적화로 성능과 운영 안정성을 확보했습니다.' },
         { title: 'AI Native 개발 내재화', desc: 'Claude·Cursor를 설계·검증 파트너로 활용하고, Claude·OpenAI 다중 LLM 오케스트레이션 앱을 직접 구축했습니다.' },
       ],

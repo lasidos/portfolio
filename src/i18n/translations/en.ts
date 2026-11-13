@@ -62,7 +62,7 @@ export const en: Translation = {
       'What began out of necessity became a core competency rather than just a tool. I grew into a full-stack developer by handling the full cycle from planning and design to implementation and operation. I aim for development that designs for scalability and maintainability, not just features.',
       'As an experienced developer, I implement core features myself while also taking on PL/PM roles when the project calls for it. I have led execution by clarifying requirements, coordinating schedules and resources, and managing risks in advance.',
       'Recently I designed and built real-time processing architectures based on Kafka event streaming and WebSocket/SSE, and I orchestrate AI tools such as Claude Code and Cursor as design-and-validation partners rather than mere autocompletion. I decompose problems into units AI can act on and critically verify the output, while always keeping final ownership of architecture and quality.',
-      'Working this way, I officially released and now operate the real-estate info service Danjinote on both the iOS and Android stores, and I have built diverse personal projects — an unmanned control platform (RoomDeck), an LLM orchestration app, and more — end-to-end from planning to deployment.',
+      'Working this way, I develop, release and operate the real-estate info service Danjinote as an iOS, Android and Web app, and I have built diverse personal projects — an unmanned control platform (RoomDeck), an LLM orchestration app, and more — end-to-end from planning to deployment.',
     ],
     summary: 'A developer who delivers results with code, partners with AI to ship real, working products end-to-end, and can lead a team when needed.',
   },
@@ -136,11 +136,11 @@ export const en: Translation = {
       {
         title: 'Danjinote',
         period: 'Personal Project',
-        type: 'iOS · Android Released',
-        description: 'Apartment-complex info service — officially released and live on the App Store & Google Play. Built end-to-end (planning to deployment) solo via AI orchestration.',
+        type: 'iOS · Android · Web',
+        description: 'Apartment-complex info service — developed, released and operated as an iOS, Android and Web app. Built end-to-end (planning to deployment) solo via AI orchestration.',
         achievements: [
           'Solo-designed and built the front-end, API, and ops monitoring for the complex info service',
-          'Officially released and operating on both iOS and Android stores',
+          'Developed, released and operating as an iOS, Android and Web app',
           'Built an automated error-monitoring pipeline collecting runtime errors to the server',
         ],
         stack: 'TypeScript, Node.js, React, REST API',
@@ -313,7 +313,7 @@ export const en: Translation = {
       achievementsTitle: 'Key Achievements',
       achievements: [
         { title: 'Real-time Manufacturing Data Architecture', desc: 'Designed and built Kafka event processing, WebSocket/SSE real-time monitoring, and 30+ domain back-ends on TCC Steel BDP-SCM.' },
-        { title: 'Shipped iOS & Android Apps', desc: "Officially released and operate the real-estate app 'Danjinote' on both stores — built end-to-end from planning to deployment via AI orchestration." },
+        { title: 'iOS, Android & Web Apps', desc: "Developed, released and operate the real-estate app 'Danjinote' on iOS, Android and Web — built end-to-end from planning to deployment via AI orchestration." },
         { title: 'Large-scale Platform Optimization', desc: 'Secured performance and operational stability for large web services like JobKorea through API restructuring and query optimization.' },
         { title: 'AI-Native Development', desc: 'Use Claude and Cursor as design-and-validation partners, and built a multi-LLM (Claude/OpenAI) orchestration app.' },
       ],
