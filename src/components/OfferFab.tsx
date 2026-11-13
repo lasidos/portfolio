@@ -3,7 +3,7 @@ import { useLanguage } from '../i18n';
 import { OfferModal } from './OfferModal';
 import './OfferFab.css';
 
-const RESUME_FILENAME = '이력서_20260214.pdf';
+const RESUME_FILENAME = '이력서_20261113.pdf';
 const PORTFOLIO_FILENAME = 'portfolio.pdf';
 
 export function OfferFab() {

@@ -83,11 +83,39 @@ npm run deploy
 
 ```
 src/
-  components/   # Hero, Profile, Introduce, Skills, Projects, Career, Footer, Nav
-  data.ts       # 프로필·경력·프로젝트 데이터
+  persons/
+    types.ts        # 인물 데이터 스키마
+    registry.ts     # 등록된 인물 목록 (vite.config / 타입검사용)
+    jihyeok/        # 유지혁 포트폴리오 데이터
+    person2/        # 두 번째 인물 데이터
+  components/
+    TossPage.tsx    # 실제 화면 (인물 데이터만 읽어서 렌더)
   App.tsx
   main.tsx
   index.css
 ```
 
-이력서 내용은 `src/data.ts` 에서 수정할 수 있습니다.
+화면(UI)은 모든 인물이 공유하고, **바뀌는 것은 `src/persons/<id>/index.ts` 내용뿐**입니다.
+
+## 인물 전환 (여러 사람의 포트폴리오)
+
+빌드 대상 인물은 `VITE_PERSON` 환경변수로 고릅니다(기본값 `jihyeok`).
+
+```bash
+npm run dev                         # 기본 인물
+VITE_PERSON=person2 npm run dev     # 두 번째 인물
+VITE_PERSON=person2 npm run build   # 두 번째 인물 빌드
+```
+
+- 번들에는 **선택된 인물의 데이터만** 포함됩니다(다른 인물 정보가 섞이지 않음).
+- `<title>`·OG·JSON-LD 등 SEO 메타는 `src/persons/<id>/index.ts` 의 `meta.seo` 값으로 빌드 시 주입됩니다(`vite.config.ts` 의 `personSeo` 플러그인).
+- 배포 경로(`base`)도 인물 데이터의 `meta.basePath` 를 따릅니다. 저장소 이름이 `{username}.github.io` 라면 `basePath: '/'` 로 두세요.
+- PDF는 `public/` 에 두고 `meta.files` 에 파일명을 적습니다. 비워 두면 해당 다운로드 버튼이 표시되지 않습니다.
+
+### 새 인물 추가
+
+1. `src/persons/<id>/index.ts` 생성 (`person2` 를 복사해 내용 교체)
+2. `src/persons/registry.ts` 의 `persons` 에 등록
+3. `VITE_PERSON=<id> npm run build`
+
+인물별로 각자의 GitHub Pages에 올리려면 저장소를 따로 두거나, Actions 워크플로에서 `VITE_PERSON` 을 지정해 각각 배포하세요.
