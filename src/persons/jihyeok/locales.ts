@@ -34,7 +34,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
           ],
         },
         {
-          period: '2025 — Present',
+          period: '2026 — Present',
           title: 'Danjinote · Real-estate information app',
           body: 'Built it alone from planning to deployment, and developed, launched and now operate it as iOS, Android and web apps. Orchestrated AI to raise both development speed and quality.',
           stats: [
@@ -182,7 +182,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
           ],
         },
         {
-          period: '2025 — 現在',
+          period: '2026 — 現在',
           title: 'Danjinote · 不動産情報アプリ',
           body: '企画から配布まで一人で行い、iOS・Android・Webアプリとして開発・リリース・運用しています。AIをオーケストレーションして、開発速度と品質を同時に高めました。',
           stats: [

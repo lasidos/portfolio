@@ -77,7 +77,7 @@ export const person: PersonData = {
       },
       {
         role: 'Full-Stack',
-        period: '2025 — 현재',
+        period: '2026 — 현재',
         title: '단지노트 · 부동산 정보 앱',
         body: '기획부터 배포까지 혼자 만들어 iOS·Android·Web 앱으로 개발·출시·운영하고 있어요. AI를 오케스트레이션해 개발 속도와 품질을 동시에 끌어올렸습니다.',
         stats: [
