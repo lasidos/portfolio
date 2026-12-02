@@ -153,7 +153,8 @@ export async function downloadDocPdf(pdfUrl: string, fontUrl: string, fileName: 
     a.remove();
   };
   try {
-    const [pdfRes, fontRes] = await Promise.all([fetch(pdfUrl), fetch(fontUrl)]);
+    // 문서를 고쳐 다시 배포해도 브라우저 캐시(10분)의 옛 파일을 받지 않도록 매번 서버에 확인한다.
+    const [pdfRes, fontRes] = await Promise.all([fetch(pdfUrl, { cache: 'no-cache' }), fetch(fontUrl)]);
     if (!pdfRes.ok || !fontRes.ok) throw new Error('fetch failed');
     const bytes = await buildDocPdf(fileName, await pdfRes.arrayBuffer(), await fontRes.arrayBuffer());
     const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
