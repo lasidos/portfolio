@@ -32,3 +32,4 @@ pnpm-debug.log*
 
 # Stray MCP logs
 logs/
+__pycache__/
