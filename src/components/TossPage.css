@@ -84,3 +84,15 @@
   .tp-contact { padding: 44px 28px !important; }
   .tp-contact h2 { font-size: 30px !important; }
 }
+
+/* brand + language */
+.tp-brandwrap { display: flex; align-items: center; gap: 10px; }
+.tp-lang { position: relative; }
+.tp-lang-btn { display: flex; align-items: center; gap: 4px; background: none; border: none; cursor: pointer; padding: 6px 6px 6px 0; border-radius: 10px; }
+.tp-lang-btn:hover { background: #f2f4f6; }
+.tp-lang-caret { font-size: 11px; color: #8b95a1; }
+.tp-lang .tp-flag { display: block; border-radius: 3px; }
+.tp-lang-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; min-width: 150px; margin: 0; padding: 6px; list-style: none; background: #fff; border-radius: 14px; box-shadow: 0 8px 28px rgba(25,31,40,.14); }
+.tp-lang-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #4e5968; background: none; border: none; border-radius: 10px; cursor: pointer; text-align: left; }
+.tp-lang-menu button:hover { background: #f2f4f6; color: #191f28; }
+.tp-lang-menu button.active { color: #191f28; background: #f2f4f6; }

@@ -13,14 +13,14 @@ export const ja: Translation = {
   },
   hero: {
     sub: 'Full Stack Developer',
-    tagline: '15年の経験 · リアルタイムデータ基盤 & AIネイティブ・バックエンド',
+    tagline: '16年の経験 · リアルタイムデータ基盤 & AIネイティブ・バックエンド',
     badge: '正社員・フリーランス 参画可能',
     headline: '画面からサーバーまで、一人で{最後まで}作ります',
-    subtitle: '15年間、製造・コマース・金融ドメインでリアルタイムデータシステムを設計・運用し、AIをパートナーにアイデアを実際にリリースされるプロダクトにしてきました。',
+    subtitle: '16年間、製造・コマース・金融ドメインでリアルタイムデータシステムを設計・運用し、AIをパートナーにアイデアを実際にリリースされるプロダクトにしてきました。',
     ctaPrimary: 'プロジェクトを見る',
     ctaSecondary: '経歴書を受け取る',
     stats: [
-      { value: '15年+', label: '実務経験' },
+      { value: '16年+', label: '実務経験' },
       { value: '15+', label: 'リリース' },
       { value: 'AI Native', label: 'バックエンド・フルスタック' },
     ],
@@ -308,7 +308,7 @@ export const ja: Translation = {
       monthUnit: 'ヶ月',
       totalCareerYearsLabel: '経歴年数合計',
       radarTitle: '能力プロファイル',
-      radarHint: '15年で培った中核能力を一目で',
+      radarHint: '16年で培った中核能力を一目で',
       radarAxes: ['バックエンド', 'リアルタイム・データ', 'アーキテクチャ', 'AI・LLM', 'フロントエンド', 'モバイル', 'リード(PL/PM)'],
       achievementsTitle: '主要成果',
       achievements: [

@@ -13,14 +13,14 @@ export const ko: Translation = {
   },
   hero: {
     sub: 'Full Stack Developer',
-    tagline: '15년 경력 · 실시간 데이터 아키텍처 & AI Native 백엔드',
+    tagline: '16년 경력 · 실시간 데이터 아키텍처 & AI Native 백엔드',
     badge: '정규직 · 프리랜서 합류 가능',
     headline: '화면부터 서버까지, 혼자서도 {끝까지} 만듭니다',
-    subtitle: '15년간 제조·커머스·금융 도메인에서 실시간 데이터 시스템을 설계·운영했고, AI를 파트너 삼아 아이디어를 실제 출시되는 제품으로 만들어 왔습니다.',
+    subtitle: '16년간 제조·커머스·금융 도메인에서 실시간 데이터 시스템을 설계·운영했고, AI를 파트너 삼아 아이디어를 실제 출시되는 제품으로 만들어 왔습니다.',
     ctaPrimary: '프로젝트 보기',
     ctaSecondary: '경력기술서 받기',
     stats: [
-      { value: '15년+', label: '실무 경력' },
+      { value: '16년+', label: '실무 경력' },
       { value: '15+', label: '배포한 서비스' },
       { value: 'AI Native', label: '백엔드 · 풀스택' },
     ],
@@ -319,7 +319,7 @@ export const ko: Translation = {
       monthUnit: '개월',
       totalCareerYearsLabel: '경력 년수 합계',
       radarTitle: '역량 프로필',
-      radarHint: '15년간 쌓아온 핵심 역량을 한눈에',
+      radarHint: '16년간 쌓아온 핵심 역량을 한눈에',
       radarAxes: ['백엔드 개발', '실시간·데이터', '아키텍처 설계', 'AI·LLM 활용', '프론트엔드', '모바일', '프로젝트 리딩'],
       achievementsTitle: '핵심 성과',
       achievements: [

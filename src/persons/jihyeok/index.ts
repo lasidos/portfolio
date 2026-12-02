@@ -1,4 +1,13 @@
 import type { PersonData } from '../types';
+import { makeLocales } from './locales';
+
+/** 경력 시작(애드인스토어 입사)부터 오늘까지의 만 연차. 빌드·접속 시점에 자동 계산된다. */
+const CAREER_START = { year: 2010, month: 9 };
+const now = new Date();
+const YEARS =
+  now.getFullYear() - CAREER_START.year - (now.getMonth() + 1 < CAREER_START.month ? 1 : 0);
+/** 검색·공유 미리보기용. 빌드 때 HTML에 고정되므로 정확한 연차 대신 5년 단위 "N년 이상"을 쓴다. */
+const YEARS_SEO = Math.floor(YEARS / 5) * 5;
 
 export const person: PersonData = {
   meta: {
@@ -17,20 +26,25 @@ export const person: PersonData = {
     files: {
       resume: '이력서_20261113.pdf',
       career: '경력기술서_유지혁.pdf',
+      autoDuration: true,
+      localized: {
+        en: { resume: 'Resume_YuJihyeok_en.pdf', career: 'Career_YuJihyeok_en.pdf', portfolio: 'Portfolio_YuJihyeok_en.pdf' },
+        ja: { resume: 'Resume_YuJihyeok_ja.pdf', career: 'Career_YuJihyeok_ja.pdf', portfolio: 'Portfolio_YuJihyeok_ja.pdf' },
+      },
       portfolio: '포트폴리오_유지혁.pdf',
     },
     seo: {
       title: '유지혁 | 풀스택 개발자 포트폴리오',
       description:
-        '16년 경력의 풀스택 개발자 유지혁의 포트폴리오. Kafka·WebSocket 기반 실시간 데이터 플랫폼 개발·운영과 AI 활용 개발, 직접 기획·출시·운영한 서비스들을 소개합니다.',
+        `${YEARS_SEO}년 이상 경력의 풀스택 개발자 유지혁의 포트폴리오. Kafka·WebSocket 기반 실시간 데이터 플랫폼 개발·운영과 AI 활용 개발, 직접 기획·출시·운영한 서비스들을 소개합니다.`,
       keywords:
         '유지혁, 풀스택 개발자, 포트폴리오, Java, C#, ASP.NET, Spring Boot, Next.js, Kafka, 실시간 데이터, 이력서, 경력기술서',
       siteName: '유지혁 포트폴리오',
       ogTitle: '유지혁 | 풀스택 개발자 포트폴리오',
       ogDescription:
-        '16년 경력 · 실시간 데이터 플랫폼(Kafka·WebSocket) & AI 활용 풀스택. 아이디어를 직접 출시되는 제품으로 만들어 온 개발자.',
+        `${YEARS_SEO}년 이상 경력 · 실시간 데이터 플랫폼(Kafka·WebSocket) & AI 활용 풀스택. 아이디어를 직접 출시되는 제품으로 만들어 온 개발자.`,
       ogImageAlt: '유지혁 — 화면부터 서버까지, 혼자서도 끝까지 만듭니다.',
-      twitterDescription: '16년 경력 · 실시간 데이터 플랫폼 & AI 활용 풀스택 개발자 포트폴리오',
+      twitterDescription: `${YEARS_SEO}년 이상 경력 · 실시간 데이터 플랫폼 & AI 활용 풀스택 개발자 포트폴리오`,
       knowsAbout: ['Java', 'C#', 'ASP.NET', 'Spring Boot', 'Next.js', 'Kafka', 'WebSocket', '실시간 데이터', 'AI Native'],
     },
   },
@@ -38,9 +52,9 @@ export const person: PersonData = {
   hero: {
     headline: ['화면부터 서버까지,', '혼자서도 {끝까지} 만듭니다.'],
     subtitle:
-      '16년간 제조·웹 서비스·업무 자동화 분야에서 시스템을 설계부터 운영까지 맡았고, AI를 파트너 삼아 아이디어를 실제 출시되는 제품으로 만들어 왔습니다.',
+      `${YEARS}년간 제조·웹 서비스·업무 자동화 분야에서 시스템을 설계부터 운영까지 맡았고, AI를 파트너 삼아 아이디어를 실제 출시되는 제품으로 만들어 왔습니다.`,
     stats: [
-      { value: '16년+', label: '실무 경력' },
+      { value: `${YEARS}년+`, label: '실무 경력' },
       { value: '7종', label: '직접 기획·개발한 서비스' },
       { value: 'AI Native', label: '풀스택' },
     ],
@@ -207,4 +221,6 @@ export const person: PersonData = {
     lead: '보통 하루 안에 답장 드려요.',
     copyright: '© 2026. 유지혁',
   },
+
+  locales: makeLocales(YEARS, YEARS_SEO),
 };

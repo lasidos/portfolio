@@ -13,14 +13,14 @@ export const en: Translation = {
   },
   hero: {
     sub: 'Full Stack Developer',
-    tagline: '15 Years · Real-time Data Architecture & AI-Native Back-End',
+    tagline: '16 Years · Real-time Data Architecture & AI-Native Back-End',
     badge: 'Open to full-time · freelance',
     headline: 'From screen to server, I build it {end-to-end}, solo.',
-    subtitle: 'For 15 years I have designed and operated real-time data systems across manufacturing, commerce, and finance — turning ideas into shipped products with AI as my partner.',
+    subtitle: 'For 16 years I have designed and operated real-time data systems across manufacturing, commerce, and finance — turning ideas into shipped products with AI as my partner.',
     ctaPrimary: 'View Projects',
     ctaSecondary: 'Get Résumé',
     stats: [
-      { value: '15+ yrs', label: 'Experience' },
+      { value: '16+ yrs', label: 'Experience' },
       { value: '15+', label: 'Services shipped' },
       { value: 'AI Native', label: 'Back-End · Full-stack' },
     ],
@@ -308,7 +308,7 @@ export const en: Translation = {
       monthUnit: ' mo',
       totalCareerYearsLabel: 'Total career',
       radarTitle: 'Capability Profile',
-      radarHint: 'Core competencies built over 15 years',
+      radarHint: 'Core competencies built over 16 years',
       radarAxes: ['Back-End', 'Real-time & Data', 'Architecture', 'AI & LLM', 'Front-End', 'Mobile', 'Leadership'],
       achievementsTitle: 'Key Achievements',
       achievements: [

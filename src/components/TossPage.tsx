@@ -1,14 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
 import './TossPage.css';
 import { person } from '@person';
+import type { Locale } from '../persons/types';
+import { LOCALES, UI, detectLocale, localized, saveLocale } from '../lib/i18n';
+import { Flag } from './Flag';
 
 const BASE = import.meta.env.BASE_URL;
-const { meta, hero, work, about, career, contact } = person;
+const { meta } = person;
+const AVAILABLE: Locale[] = ['ko', ...((Object.keys(person.locales ?? {}) as Locale[]))];
 
 const asset = (file: string) => `${BASE}${encodeURIComponent(file)}`;
-const RESUME = meta.files.career ? asset(meta.files.career) : undefined;
-const ILRYEOK = meta.files.resume ? asset(meta.files.resume) : undefined;
-const PORTFOLIO = meta.files.portfolio ? asset(meta.files.portfolio) : undefined;
+const DOC_FONT = `${BASE}fonts/NanumGothic-digits-subset.ttf`;
+/** 기간이 적힌 PDF는 클릭 시점의 날짜로 다시 써서 내려받게 한다. */
+const docLinkProps = (file: string | undefined) => {
+  if (!file) return {};
+  const href = asset(file);
+  if (!meta.files.autoDuration) return { href, download: true as const };
+  return {
+    href,
+    download: file,
+    onClick: (e: React.MouseEvent) => {
+      e.preventDefault();
+      // PDF 라이브러리는 클릭할 때만 불러와 첫 화면 용량을 늘리지 않는다.
+      void import('../lib/docPdf').then((m) => m.downloadDocPdf(href, DOC_FONT, file));
+    },
+  };
+};
 const EMAIL = meta.email;
 
 const siteHost = (() => {
@@ -18,14 +35,6 @@ const siteHost = (() => {
     return meta.siteUrl;
   }
 })();
-
-const links =
-  contact.links ??
-  [
-    meta.githubUrl ? { label: 'GitHub', value: meta.githubHandle ?? meta.githubUrl, href: meta.githubUrl } : null,
-    { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
-    { label: 'Portfolio', value: siteHost, href: BASE },
-  ].filter((l): l is { label: string; value: string; href: string } => l !== null);
 
 /** {강조} 구문을 포인트 컬러 span으로 바꾼다. */
 function renderLine(line: string) {
@@ -56,6 +65,50 @@ function scrollTo(id: string) {
 
 export function TossPage() {
   const [showAll, setShowAll] = useState(false);
+  const [lang, setLang] = useState<Locale>(() => detectLocale(AVAILABLE));
+  const [langOpen, setLangOpen] = useState(false);
+  const L = localized(person, lang);
+  /** 선택한 언어의 문서가 있으면 그 파일, 없으면 기본(한국어) 파일 */
+  const fileOf = (kind: 'resume' | 'career' | 'portfolio') =>
+    (lang !== 'ko' ? meta.files.localized?.[lang]?.[kind] : undefined) ?? meta.files[kind];
+  const RESUME = fileOf('career');
+  const ILRYEOK = fileOf('resume');
+  const PORTFOLIO = fileOf('portfolio');
+  const ui = UI[lang];
+  const { hero, work, about, career, contact } = L;
+  const links =
+    contact.links ??
+    [
+      meta.githubUrl ? { label: 'GitHub', value: meta.githubHandle ?? meta.githubUrl, href: meta.githubUrl } : null,
+      { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+      { label: 'Portfolio', value: siteHost, href: BASE },
+    ].filter((l): l is { label: string; value: string; href: string } => l !== null);
+
+  const changeLang = (next: Locale) => {
+    setLang(next);
+    saveLocale(next);
+    setLangOpen(false);
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = L.seo.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', L.seo.description);
+  }, [lang, L.seo.title, L.seo.description]);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const close = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest('.tp-lang')) setLangOpen(false);
+    };
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setLangOpen(false);
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [langOpen]);
   const projects = work.items;
   const visibleProjects = showAll ? projects : projects.slice(0, 4);
   const fifthRef = useRef<HTMLElement>(null);
@@ -71,12 +124,41 @@ export function TossPage() {
     <div className="tp">
       {/* Header */}
       <header className="tp-header">
-        <button className="tp-brand" style={{ background: 'none', border: 'none', cursor: 'pointer' }} onClick={() => scrollTo('top')}>{meta.name}</button>
+        <div className="tp-brandwrap">
+          {AVAILABLE.length > 1 && (
+            <div className="tp-lang">
+              <button
+                type="button"
+                className="tp-lang-btn"
+                aria-haspopup="listbox"
+                aria-expanded={langOpen}
+                aria-label={`${ui.language}: ${LOCALES.find((x) => x.code === lang)?.label}`}
+                onClick={() => setLangOpen((v) => !v)}
+              >
+                <Flag locale={lang} />
+                <span className="tp-lang-caret" aria-hidden="true">▾</span>
+              </button>
+              {langOpen && (
+                <ul className="tp-lang-menu" role="listbox" aria-label={ui.language}>
+                  {LOCALES.filter((x) => AVAILABLE.includes(x.code)).map((x) => (
+                    <li key={x.code} role="option" aria-selected={x.code === lang}>
+                      <button type="button" className={x.code === lang ? 'active' : ''} onClick={() => changeLang(x.code)}>
+                        <Flag locale={x.code} size={18} />
+                        {x.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+          <button className="tp-brand" style={{ background: 'none', border: 'none', cursor: 'pointer' }} onClick={() => scrollTo('top')}>{L.name}</button>
+        </div>
         <nav className="tp-nav">
-          <button className="tp-nav-link" onClick={() => scrollTo('work')}>프로젝트</button>
-          <button className="tp-nav-link" onClick={() => scrollTo('about')}>소개</button>
-          <button className="tp-nav-link" onClick={() => scrollTo('career')}>경력</button>
-          <button className="tp-nav-cta" onClick={() => scrollTo('contact')}>연락하기</button>
+          <button className="tp-nav-link" onClick={() => scrollTo('work')}>{ui.navWork}</button>
+          <button className="tp-nav-link" onClick={() => scrollTo('about')}>{ui.navAbout}</button>
+          <button className="tp-nav-link" onClick={() => scrollTo('career')}>{ui.navCareer}</button>
+          <button className="tp-nav-cta" onClick={() => scrollTo('contact')}>{ui.navContact}</button>
         </nav>
       </header>
 
@@ -89,8 +171,8 @@ export function TossPage() {
           {hero.subtitle}
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 56 }}>
-          <button className="tp-btn tp-btn-primary" style={{ border: 'none', cursor: 'pointer' }} onClick={() => scrollTo('work')}>프로젝트 보기</button>
-          {RESUME && <a className="tp-btn tp-btn-soft" href={RESUME} download>경력기술서 받기</a>}
+          <button className="tp-btn tp-btn-primary" style={{ border: 'none', cursor: 'pointer' }} onClick={() => scrollTo('work')}>{ui.viewWork}</button>
+          {RESUME && <a className="tp-btn tp-btn-soft" {...docLinkProps(RESUME)}>{ui.downloadCareer}</a>}
         </div>
         <div className="tp-g3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
           {hero.stats.map((s, i) => (
@@ -117,7 +199,7 @@ export function TossPage() {
               className="tp-more"
               onClick={() => setShowAll((v) => !v)}
             >
-              {showAll ? '접기' : `프로젝트 ${projects.length - 4}개 더보기`}
+              {showAll ? ui.showLess : ui.showMore(projects.length - 4)}
               <span style={{ fontSize: 13 }}>{showAll ? '‹' : '›'}</span>
             </button>
           )}
@@ -210,10 +292,10 @@ export function TossPage() {
         </h2>
         <p style={{ fontSize: 18, lineHeight: 1.7, color: '#8b95a1', margin: '0 0 36px' }}>{contact.lead}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 56 }}>
-          <a className="tp-btn tp-cbtn tp-btn-dark-primary" href={`mailto:${EMAIL}`}>이메일 보내기</a>
-          {ILRYEOK && <a className="tp-btn tp-cbtn tp-btn-dark-ghost" href={ILRYEOK} download>이력서 PDF</a>}
-          {PORTFOLIO && <a className="tp-btn tp-cbtn tp-btn-dark-ghost" href={PORTFOLIO} download>포트폴리오 PDF</a>}
-          {RESUME && <a className="tp-btn tp-cbtn tp-btn-dark-ghost" href={RESUME} download>경력기술서 PDF</a>}
+          <a className="tp-btn tp-cbtn tp-btn-dark-primary" href={`mailto:${EMAIL}`}>{ui.sendEmail}</a>
+          {ILRYEOK && <a className="tp-btn tp-cbtn tp-btn-dark-ghost" {...docLinkProps(ILRYEOK)}>{ui.resumePdf}</a>}
+          {PORTFOLIO && <a className="tp-btn tp-cbtn tp-btn-dark-ghost" {...docLinkProps(PORTFOLIO)}>{ui.portfolioPdf}</a>}
+          {RESUME && <a className="tp-btn tp-cbtn tp-btn-dark-ghost" {...docLinkProps(RESUME)}>{ui.careerPdf}</a>}
         </div>
         <div className="tp-g3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
           {links.map((l) => (
