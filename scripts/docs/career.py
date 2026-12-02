@@ -142,7 +142,7 @@ def row(cells, cls=""):
 def build(d, marker):
     ym = slot("DUR0", 92, "ym", marker, 9.5)
     p = []
-    p.append(f'<h1>{e(d["title"])}</h1><div class="note">{e(d["note"])}</div>')
+    p.append(f'<h1>{e(d["title"])}</h1>')
     p.append(f'<h2>{e(d["s1"])}</h2><table>'
              f'<tr><th>{d["name"]}</th><td>{e(d["nm"])}</td><th>{d["gender"]}</th><td>{d["g"]}</td></tr>'
              f'<tr><th>{d["birth"]}</th><td>1982.01.09</td><th>{d["field"]}</th><td>{e(d["fld"])}</td></tr>'

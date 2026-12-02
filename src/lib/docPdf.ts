@@ -43,7 +43,7 @@ const Y = (now: Date) => `${years(now)}년`;
 
 export const PATCHES: Record<string, Patch[]> = {
   '경력기술서_유지혁.pdf': [
-    { page: 0, x: 402, top: 170.6, w: 51.35, h: 11.5, orig: '16년 1개월', text: careerYearMonth, align: 'center', clear: { left: 6, width: 63 }, color: [0, 0, 0] },
+    { page: 0, x: 402.2, top: 152.1, w: 51.35, h: 11.5, orig: '16년 1개월', text: careerYearMonth, align: 'center', clear: { left: 6, width: 63 }, color: [0, 0, 0] },
   ],
   '이력서_20261113.pdf': [
     { page: 0, x: 30, top: 32.8, w: 49.8, h: 17.06, orig: '16년차', text: (n) => `${Y(n)}차`, align: 'left', clear: { left: 0, width: 53 }, color: [0, 0, 0] },
