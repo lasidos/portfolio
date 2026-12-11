@@ -73,7 +73,18 @@ export const person: PersonData = {
           { value: '3~5초 → 0.2초', label: '핵심 조회 응답' },
           { value: '20~30초 → 2.4초', label: '이력 조회' },
         ],
-        stack: ['Java', 'Spring Boot', 'Next.js', 'MariaDB', 'Kafka', 'WebSocket', 'GCP'],
+        stack: ['Java', 'Spring Boot', 'Next.js', 'MariaDB', 'Kafka', 'WebSocket', 'GCP', 'Jenkins'],
+      },
+      {
+        role: 'Full-Stack',
+        period: '2026',
+        title: 'MES 인터페이스 · 데이터마트',
+        body: '회사 업무로 MES 인터페이스(수신 데이터 전송 로직·모니터링 화면)와 데이터마트 메타 조회 시스템을 신규 개발했어요. Docker·Jenkins 배포 환경에서 Spring Boot와 Next.js로 서버와 화면을 함께 만들었습니다.',
+        stats: [
+          { value: '2건', label: '신규 개발' },
+          { value: 'Docker·Jenkins', label: '배포 환경' },
+        ],
+        stack: ['Java', 'Spring Boot', 'Next.js', 'PostgreSQL', 'Docker', 'Jenkins'],
       },
       {
         role: 'Full-Stack',
@@ -101,7 +112,7 @@ export const person: PersonData = {
         role: 'Architecture',
         period: '개인 프로젝트',
         title: 'RoomDeck · 숙박 무인 관제 플랫폼',
-        body: '관제·업주·관리자·투숙객 앱과 엣지 게이트웨이를 pnpm 모노레포로 구성했어요. NestJS 기반 REST·WebSocket·MQTT 브로커 어댑터로 실시간 관제 이벤트를 처리하고 k6로 부하를 검증했습니다.',
+        body: '관제·업주·관리자·투숙객 앱과 엣지 게이트웨이를 pnpm 모노레포로 구성했어요. NestJS 기반 REST·WebSocket·MQTT 브로커 어댑터로 실시간 관제 이벤트를 처리하고 k6로 부하를 검증했습니다. Docker Compose로 DB·캐시·MQTT·스토리지 인프라를 구성했습니다.',
         stats: [
           { value: '4앱 + GW', label: 'pnpm 모노레포' },
           { value: 'k6', label: '부하 테스트' },
@@ -145,7 +156,7 @@ export const person: PersonData = {
         role: 'Full-Stack',
         period: '2023 — 2024',
         title: '잡코리아 · 채용 플랫폼 운영',
-        body: '대용량 트래픽의 채용 플랫폼 웹 서비스를 운영하며 AI 추천 알고리즘 개선에 참여하고 API 구조 정비와 쿼리(LINQ·Dapper) 개선으로 성능을 높였습니다.',
+        body: '대용량 트래픽의 채용 플랫폼 웹 서비스를 운영하며 AI 추천 알고리즘 개선에 참여하고 API 구조 정비와 쿼리(LINQ·Dapper) 개선으로 성능을 높였습니다. 온프레미스 서버와 VDI·로드밸런서 환경에서 Jennifer(APM)로 실시간 오류 로그를 분석했습니다.',
         stats: [
           { value: '대용량', label: '트래픽 운영' },
           { value: '성능', label: '쿼리 개선' },
@@ -209,7 +220,7 @@ export const person: PersonData = {
     eyebrow: 'Career',
     heading: ['지나온 자리'],
     items: [
-      { period: '2025.07 — 현재', org: '이우코퍼레이션 · 리드피플', role: 'Full-Stack Engineer', body: 'TCC Steel 제조 빅데이터 플랫폼(BDP-SCM)을 풀스택으로 개발·운영했습니다. 조회 성능 개선, 실시간 데이터 전송(SSE), 배치 스케줄러, SAP 연동을 담당했습니다.' },
+      { period: '2025.07 — 현재', org: '이우코퍼레이션 · 리드피플', role: 'Full-Stack Engineer', body: 'TCC Steel 제조 빅데이터 플랫폼(BDP-SCM)을 풀스택으로 개발·운영했습니다. 조회 성능 개선, 실시간 데이터 전송(SSE), 배치 스케줄러, SAP 연동을 담당했고, MES 인터페이스와 데이터마트도 신규 개발했습니다.' },
       { period: '2020 — 2025', org: '스마트삼육 · 엠아이에이치 · 텔레씽크 등', role: 'Full-stack Engineer', body: 'Smart36 OTP·설치기사 앱을 신규 개발하고, 잡코리아 등 대형 웹 서비스를 운영하며 API 구조 정비와 쿼리 개선으로 성능을 높였습니다.' },
       { period: '2016 — 2020', org: '퍼블릭애드 · 그린에코스 등', role: '앱 개발 · 팀 리딩', body: '광고 플랫폼 CRM·RPA와 환경부 과제를 팀을 이끌며 개발했습니다. 반복 업무 자동화와 데이터 수집·가공 파이프라인을 구축했습니다.' },
       { period: '2010 — 2016', org: '애드인스토어 · 화담미디어', role: '앱·웹 개발 · 팀 리딩', body: 'C#으로 RPA와 광고주 관리 CRM을 신규 개발하며 개발 커리어를 시작했습니다. 조직의 업무 흐름을 코드로 개선했습니다.' },

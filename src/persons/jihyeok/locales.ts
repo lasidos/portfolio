@@ -34,6 +34,15 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
           ],
         },
         {
+          period: '2026',
+          title: 'MES interface · Data mart',
+          body: 'As company work, newly developed an MES interface (inbound data delivery logic and a monitoring screen) and a data-mart metadata lookup system. Built the server and screens together with Spring Boot and Next.js in a Docker and Jenkins deployment environment.',
+          stats: [
+            { value: '2 systems', label: 'Newly developed' },
+            { value: 'Docker · Jenkins', label: 'Deployment environment' },
+          ],
+        },
+        {
           period: '2026 — Present',
           title: 'Danjinote · Real-estate information app',
           body: 'Built it alone from planning to deployment, and developed, launched and now operate it as iOS, Android and web apps. Orchestrated AI to raise both development speed and quality.',
@@ -54,7 +63,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
         {
           period: 'Personal project',
           title: 'RoomDeck · Unmanned lodging control platform',
-          body: 'Composed the control, owner, admin and guest apps plus an edge gateway as a pnpm monorepo. Handled real-time control events through NestJS REST, WebSocket and an MQTT broker adapter, and verified load with k6.',
+          body: 'Composed the control, owner, admin and guest apps plus an edge gateway as a pnpm monorepo. Handled real-time control events through NestJS REST, WebSocket and an MQTT broker adapter, and verified load with k6. Composed the database, cache, MQTT and storage infrastructure with Docker Compose.',
           stats: [
             { value: '4 apps + GW', label: 'pnpm monorepo' },
             { value: 'k6', label: 'Load testing' },
@@ -90,7 +99,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
         {
           period: '2023 — 2024',
           title: 'JobKorea · Recruiting platform operations',
-          body: 'Operated a high-traffic recruiting web service, took part in improving the AI recommendation algorithm, and raised performance by reorganizing the API structure and improving queries (LINQ, Dapper).',
+          body: 'Operated a high-traffic recruiting web service, took part in improving the AI recommendation algorithm, and raised performance by reorganizing the API structure and improving queries (LINQ, Dapper). Analyzed real-time error logs with Jennifer (APM) in an on-premises, VDI and load-balanced environment.',
           stats: [
             { value: 'High traffic', label: 'Operations' },
             { value: 'Performance', label: 'Query improvement' },
@@ -140,7 +149,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
       eyebrow: 'Career',
       heading: ['Where I have been'],
       items: [
-        { period: '2025.07 — Present', org: 'Iwoo Corporation · LeadPeople', body: 'Developed and operated the TCC Steel manufacturing big data platform (BDP-SCM) as a full-stack engineer. Responsible for query performance improvement, real-time data delivery (SSE), a batch scheduler and SAP integration.' },
+        { period: '2025.07 — Present', org: 'Iwoo Corporation · LeadPeople', body: 'Developed and operated the TCC Steel manufacturing big data platform (BDP-SCM) as a full-stack engineer. Responsible for query performance improvement, real-time data delivery (SSE), a batch scheduler and SAP integration, and also newly developed an MES interface and a data mart.' },
         { period: '2020 — 2025', org: 'Smart 36 · MIAH · Telethink and others', body: 'Newly developed the Smart36 OTP and installer apps, and operated large web services such as JobKorea, improving performance by reorganizing API structure and improving queries.' },
         { period: '2016 — 2020', org: 'Public Ad · Green Eco and others', role: 'App development · Team lead', body: 'Led the team that developed advertising platform CRM/RPA and a Ministry of Environment project. Built automation of repetitive work and data collection and processing pipelines.' },
         { period: '2010 — 2016', org: 'Ad In Store · Hwadam Media', role: 'App · Web development · Team lead', body: 'Started my development career building RPA and an advertiser-management CRM in C#. Improved the organization’s workflow with code.' },
@@ -182,6 +191,15 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
           ],
         },
         {
+          period: '2026',
+          title: 'MESインターフェース · データマート',
+          body: '社内業務として、MESインターフェース(受信データの送信ロジックとモニタリング画面)とデータマートのメタ情報照会システムを新規開発しました。DockerとJenkinsのデプロイ環境で、Spring BootとNext.jsによりサーバーと画面を一緒に実装しました。',
+          stats: [
+            { value: '2件', label: '新規開発' },
+            { value: 'Docker · Jenkins', label: 'デプロイ環境' },
+          ],
+        },
+        {
           period: '2026 — 現在',
           title: 'Danjinote · 不動産情報アプリ',
           body: '企画から配布まで一人で行い、iOS・Android・Webアプリとして開発・リリース・運用しています。AIをオーケストレーションして、開発速度と品質を同時に高めました。',
@@ -202,7 +220,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
         {
           period: '個人プロジェクト',
           title: 'RoomDeck · 宿泊無人管制プラットフォーム',
-          body: '管制・オーナー・管理者・宿泊客のアプリとエッジゲートウェイをpnpmモノレポで構成しました。NestJSのREST・WebSocket・MQTTブローカーアダプターでリアルタイム管制イベントを処理し、k6で負荷を検証しました。',
+          body: '管制・オーナー・管理者・宿泊客のアプリとエッジゲートウェイをpnpmモノレポで構成しました。NestJSのREST・WebSocket・MQTTブローカーアダプターでリアルタイム管制イベントを処理し、k6で負荷を検証しました。Docker ComposeでDB・キャッシュ・MQTT・ストレージのインフラを構成しました。',
           stats: [
             { value: '4アプリ + GW', label: 'pnpmモノレポ' },
             { value: 'k6', label: '負荷テスト' },
@@ -238,7 +256,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
         {
           period: '2023 — 2024',
           title: 'JobKorea · 採用プラットフォーム運用',
-          body: '大規模トラフィックの採用プラットフォームのWebサービスを運用し、AI推薦アルゴリズムの改善に参加しました。API構造の整備とクエリ(LINQ・Dapper)の改善で性能を高めました。',
+          body: '大規模トラフィックの採用プラットフォームのWebサービスを運用し、AI推薦アルゴリズムの改善に参加しました。API構造の整備とクエリ(LINQ・Dapper)の改善で性能を高めました。オンプレミスサーバーとVDI・ロードバランサー環境で、Jennifer(APM)によりリアルタイムのエラーログを分析しました。',
           stats: [
             { value: '大規模', label: 'トラフィック運用' },
             { value: '性能', label: 'クエリ改善' },
@@ -288,7 +306,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
       eyebrow: 'Career',
       heading: ['歩んできた場所'],
       items: [
-        { period: '2025.07 — 現在', org: 'Iwoo Corporation · LeadPeople', body: 'TCC Steelの製造ビッグデータプラットフォーム(BDP-SCM)をフルスタックで開発・運用しました。照会性能の改善、リアルタイムデータ送信(SSE)、バッチスケジューラ、SAP連携を担当しました。' },
+        { period: '2025.07 — 現在', org: 'Iwoo Corporation · LeadPeople', body: 'TCC Steelの製造ビッグデータプラットフォーム(BDP-SCM)をフルスタックで開発・運用しました。照会性能の改善、リアルタイムデータ送信(SSE)、バッチスケジューラ、SAP連携を担当し、MESインターフェースとデータマートも新規開発しました。' },
         { period: '2020 — 2025', org: 'Smart 36 · MIAH · Telethinkなど', body: 'Smart36のOTP・設置作業員アプリを新規開発し、JobKoreaなど大規模Webサービスを運用しながら、API構造の整備とクエリ改善で性能を高めました。' },
         { period: '2016 — 2020', org: 'Public Ad · Green Ecoなど', role: 'アプリ開発 · チームリード', body: '広告プラットフォームのCRM・RPAと環境部の課題を、チームを率いて開発しました。反復業務の自動化とデータ収集・加工パイプラインを構築しました。' },
         { period: '2010 — 2016', org: 'Ad In Store · Hwadam Media', role: 'アプリ・Web開発 · チームリード', body: 'C#でRPAと広告主管理CRMを新規開発し、開発キャリアを始めました。組織の業務フローをコードで改善しました。' },

@@ -141,6 +141,47 @@ L = {
 }
 
 
+# 운영환경(서버·네트워크·형상관리·배포·협업·모니터링)과 이우코퍼레이션 신규 프로젝트 2건. 고객사 이름은 표시하지 않는다.
+OPS = {
+    "en": ("Operations: ", {
+        0: "GCP, Linux, Git, Jenkins, Trello", 1: "GCP, Linux, Git, Jenkins, Trello",
+        2: "Linux, Tomcat, internal network (network separation), SVN, Slack",
+        3: "Windows Server, IIS, SVN, Slack",
+        4: "On-premises, Windows Server, IIS, VDI, load balancer, Git, Jenkins, Jira, Slack, Jennifer (APM), GA tagging",
+        5: "Windows Server, IIS, Git, Trello, Teams", 6: "Windows Server, IIS, Git, Trello, Teams",
+        7: "AWS, Windows Server, IIS, VDI, SVN, Jenkins"}),
+    "ja": ("運用環境: ", {
+        0: "GCP, Linux, Git, Jenkins, Trello", 1: "GCP, Linux, Git, Jenkins, Trello",
+        2: "Linux, Tomcat, 内部網(ネットワーク分離), SVN, Slack",
+        3: "Windows Server, IIS, SVN, Slack",
+        4: "オンプレミス, Windows Server, IIS, VDI, ロードバランサー, Git, Jenkins, Jira, Slack, Jennifer(APM), GAタグ付け",
+        5: "Windows Server, IIS, Git, Trello, Teams", 6: "Windows Server, IIS, Git, Trello, Teams",
+        7: "AWS, Windows Server, IIS, VDI, SVN, Jenkins"}),
+}
+NEW = {
+    "en": [
+        ["MES interface\n(new development)", "2026.08 ~\n2026.11", "-", "Iwoo Corporation", "Full-stack development", "Web", "Java", "PostgreSQL", "Spring Boot, JDBC", "Interface monitoring screen, data delivery logic\nOperations: Docker, Jenkins, Git (GitLab)"],
+        ["Data mart metadata lookup system\n(new development)", "2026.08 ~\n2026.09", "-", "Iwoo Corporation", "Full-stack development", "Web", "Java", "PostgreSQL", "Spring Boot, JDBC, Next.js", "Lookup API and screens for schema, attribute and SP definitions\nOperations: Docker, Jenkins, Git (GitLab)"],
+    ],
+    "ja": [
+        ["MESインターフェース\n(新規開発)", "2026.08 ~\n2026.11", "-", "Iwoo Corporation", "フルスタック開発", "Web", "Java", "PostgreSQL", "Spring Boot, JDBC", "インターフェースモニタリング画面、データ送信ロジック\n運用環境: Docker, Jenkins, Git(GitLab)"],
+        ["データマート メタ情報照会システム\n(新規開発)", "2026.08 ~\n2026.09", "-", "Iwoo Corporation", "フルスタック開発", "Web", "Java", "PostgreSQL", "Spring Boot, JDBC, Next.js", "スキーマ・属性・SP定義の照会APIと画面\n運用環境: Docker, Jenkins, Git(GitLab)"],
+    ],
+}
+ROOMDECK = {"en": "Docker Compose infrastructure (DB, cache, MQTT, storage)", "ja": "Docker Composeによるインフラ構成(DB・キャッシュ・MQTT・ストレージ)"}
+CAREER_ADD = {"en": "; new development of an MES interface and a data mart", "ja": "; MESインターフェース・データマートの新規開発"}
+for _k, (_label, _ops) in OPS.items():
+    _d = L[_k]
+    for _i, _t in _ops.items():
+        _r = _d["projects"][_i]
+        _r[9] = (_r[9] + "\n" if _r[9] else "") + _label + _t
+    for _r in _d["projects"]:
+        if _r[0].startswith("RoomDeck"):
+            _r[9] = _r[9] + "\n" + ROOMDECK[_k]
+    _d["projects"][1:1] = NEW[_k]
+    _d["career_rows"][0][3] += CAREER_ADD[_k]
+
+
 def e(x):
     return html.escape(x).replace("\n", "<br>")
 
