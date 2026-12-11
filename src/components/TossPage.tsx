@@ -222,12 +222,12 @@ export function TossPage() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 20 }}>
                 {p.stats.map((s, j) => (
                   <div key={j} style={{ background: '#f9fafb', borderRadius: 16, padding: '18px 20px' }}>
-                    <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: '-0.04em', color: '#3182f6' }}>{s.value}</div>
+                    <div style={{ fontSize: 'clamp(19px, 2vw, 26px)', fontWeight: 800, letterSpacing: '-0.04em', color: '#3182f6', whiteSpace: 'nowrap' }}>{s.value}</div>
                     <div style={{ fontSize: 14, fontWeight: 500, color: '#8b95a1', marginTop: 4 }}>{s.label}</div>
                   </div>
                 ))}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 6, minHeight: 74 }}>
                 {p.stack.map((t) => (
                   <span key={t} style={{ fontSize: 13, fontWeight: 600, color: '#6b7684', background: '#f2f4f6', padding: '6px 11px', borderRadius: 8 }}>{t}</span>
                 ))}
