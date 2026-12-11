@@ -212,7 +212,8 @@ export const person: PersonData = {
       { label: 'Frontend', items: 'React · React Native · TypeScript · Vite · PWA' },
       { label: 'Backend', items: 'Java · Spring Boot · C# · ASP.NET · Node.js · NestJS · Python' },
       { label: 'Data · 실시간', items: 'MariaDB · MSSQL · Oracle · PostgreSQL · Kafka · WebSocket · MQTT · Prisma' },
-      { label: 'AI · Infra', items: 'Claude · OpenAI · Cursor · GCP · Docker · Jenkins · SAP JCo' },
+      { label: 'AI · Infra', items: 'Claude · OpenAI · Cursor · GCP · AWS · Docker · Jenkins · SAP JCo' },
+      { label: 'Ops · 협업', items: 'Git · GitLab · SVN · Jira · Trello · Slack · Teams · Jennifer(APM)' },
     ],
   },
 

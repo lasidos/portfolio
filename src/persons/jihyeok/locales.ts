@@ -143,7 +143,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
         { title: 'AI as a partner', body: 'I orchestrate Claude and Cursor not as autocomplete but as design and verification partners, splitting what to delegate from what the code must be responsible for.' },
         { title: 'Owning operations too', body: 'I do not stop at deployment. I build anomaly detection, monitoring and reconciliation, aiming for systems that do not wake you at dawn.' },
       ],
-      stackGroups: [{}, {}, { label: 'Data · Real-time' }, { label: 'AI · Infra' }],
+      stackGroups: [{}, {}, { label: 'Data · Real-time' }, { label: 'AI · Infra' }, { label: 'Ops · Collaboration' }],
     },
     career: {
       eyebrow: 'Career',
@@ -300,7 +300,7 @@ export function makeLocales(years: number, seoYears: number): { en: PersonLocale
         { title: 'AIをパートナーに', body: 'ClaudeとCursorを単なる自動補完ではなく、設計・検証のパートナーとしてオーケストレーションします。任せる部分とコードが責任を持つ部分を分けます。' },
         { title: '運用まで責任を持つ', body: 'デプロイして終わりにしません。異常検知・モニタリング・整合性の突合まで作り、明け方に起こされないシステムを目指します。' },
       ],
-      stackGroups: [{}, {}, { label: 'Data · リアルタイム' }, { label: 'AI · Infra' }],
+      stackGroups: [{}, {}, { label: 'Data · リアルタイム' }, { label: 'AI · Infra' }, { label: 'Ops · コラボレーション' }],
     },
     career: {
       eyebrow: 'Career',
