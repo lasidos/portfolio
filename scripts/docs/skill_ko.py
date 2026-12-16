@@ -27,7 +27,7 @@ td.c { text-align:center; }
 STACK = [
     ["프로그래밍 언어", "Java, C#, TypeScript, JavaScript, Python, SQL", "상", "전 프로젝트 공통"],
     ["Back-End", "Spring Boot, ASP.NET, Node.js·Express, NestJS, MyBatis, JPA", "상", "TCC BDP-SCM, 잡코리아, Smart36, RoomDeck"],
-    ["Front-End", "React, React Native, Next.js, TypeScript, Vite, PWA, jQuery", "상", "TCC BDP-SCM, 단지노트, TripVoice"],
+    ["Front-End", "React, React Native, Next.js, TypeScript, Vite, PWA, jQuery, DevExpress(WinForms UI)", "상", "TCC BDP-SCM, 단지노트, TripVoice, 그린에코스"],
     ["실시간·메시징", "Kafka, WebSocket, SSE, MQTT, GCP Pub/Sub", "상", "TCC BDP-SCM 실시간 모니터링, RoomDeck"],
     ["Database·ORM", "Oracle, MSSQL, MySQL·MariaDB, PostgreSQL, Prisma, Hibernate, Entity Framework, Dapper", "상", "제조·CRM·금융 데이터 전반"],
     ["AI·LLM", "Claude(Anthropic SDK), Claude Code, Cursor, OpenAI SDK, Vertex AI, LLM 오케스트레이션·프롬프트 설계", "상", "kakaoClaude, InsightForge, 영작메이트"],

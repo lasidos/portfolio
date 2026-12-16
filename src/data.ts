@@ -113,7 +113,7 @@ export const careers: CareerItem[] = [
   { company: '(주)스마트삼육', role: '책임연구원 웹개발자', period: '2021.07 ~ 2022.12', duration: '1년 6개월', description: 'Smart36 OTP, 쿠팡 설치기사 앱 신규개발·유지보수', stack: 'ASP.NET, React Native, Android, MSSQL' },
   { company: '단감소프트', role: '프리랜서 팀원 웹개발자', period: '2021.01 ~ 2021.06', duration: '6개월', description: 'Smart36 쿠팡 설치기사 앱 신규개발', stack: 'WebForm, React Native, Android, MSSQL' },
   { company: '텔레씽크', role: '미디어플랫폼 과장', period: '2020.09 ~ 2021.01', duration: '5개월', description: 'KT CRM 유지보수·성능 최적화', stack: 'WebForm, MSSQL, MyBatis' },
-  { company: '그린에코스', role: '환경계획부 과장', period: '2019.11 ~ 2020.09', duration: '11개월', description: '환경부 과제 C# WinForm·AOS 앱 개발', stack: 'WinForm, MSSQL, Android, Api' },
+  { company: '그린에코스', role: '환경계획부 과장', period: '2019.11 ~ 2020.09', duration: '11개월', description: '환경부 과제 C# WinForm·AOS 앱 개발', stack: 'WinForm, MSSQL, DevExpress, Android, Api' },
   { company: '퍼블릭애드', role: '광고플랫폼 과장', period: '2016.01 ~ 2019.09', duration: '3년 9개월', description: 'RPA·CRM C# WinForm·AOS PM 및 개발', stack: 'WinForm, MSSQL, Android, PHP, MySQL' },
   { company: '화담미디어', role: '과장', period: '2015.01 ~ 2016.01', duration: '1년 1개월', description: 'RPA C# WinForm PL 및 신규개발', stack: 'WinForm, MSSQL, Android, Node' },
   { company: '애드인스토어', role: '과장 매니저', period: '2010.09 ~ 2015.01', duration: '4년 5개월', description: 'RPA 및 광고주관리 CRM PM 및 신규개발', stack: 'WinForm, MSSQL, Android, Node, WebForm' },
